@@ -99,7 +99,7 @@ section.blk>h2{font-size:26px;margin-bottom:6px}
 <main class="wrap">
   <!-- 開始 -->
   <div class="step on" id="s-intro">
-    <p>接下來有 40 句描述，句子裡的「我」都是指我。請依照<strong>你實際看到的我</strong>作答，不是你覺得我應該怎樣。拿不準的題目可以點「我不清楚」跳過，沒關係。</p>
+    <p>接下來有 40 句描述，句子裡的「我」都是指我。請依照<strong>你實際看到的我</strong>作答，不是你覺得我應該怎樣。不確定的題目可以點「我不清楚」跳過，沒關係。</p>
     <label class="f" for="nick">你的暱稱（我會看到）</label>
     <input type="text" id="nick" maxlength="30" placeholder="可以留空，就會顯示匿名">
     <label class="f" for="rel">我們的關係</label>
@@ -271,7 +271,7 @@ $("next").onclick=()=>{
   const from=page*PER,miss=[];
   for(let i=from;i<from+PER;i++)if(ans[i]===undefined)miss.push(i);
   if(miss.length){miss.forEach(i=>$("it"+i).classList.add("missing"));
-    $("qerr").innerHTML=`<div class="err">還有 ${miss.length} 題沒選，拿不準可以按「我不清楚」。</div>`;
+    $("qerr").innerHTML=`<div class="err">還有 ${miss.length} 題沒選，不確定可以按「我不清楚」。</div>`;
     $("it"+miss[0]).scrollIntoView({behavior:"smooth",block:"center"});return}
   if(page<PAGES-1){page++;renderPage();scrollTo(0,0)}else show("s-words");
 };
