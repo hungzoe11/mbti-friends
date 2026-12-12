@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你眼中的我</title>
+<meta name="description" content="朋友版性格測驗：由朋友依照對我的觀察作答，看看別人眼中的我是哪一型。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d22,#eef0f3);--mute:light-dark(#5d6470,#a3aab5);
+--line:light-dark(#e3e6ea,#2a2f36);--card:light-dark(#f6f7f9,#1b1f24);
+--main:#ff6b3d;--sup:light-dark(#0f6b6b,#3fb5b0);--acc:#ffd23f;--onmain:#1b1d22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Outfit,"Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--main);color:var(--onmain);padding:40px 0 34px}
+header h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+header p{margin:12px 0 0;max-width:60ch;font-size:17px}
+.mirror{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.mirror span{font:800 clamp(28px,6vw,44px)/1 Outfit;background:var(--onmain);color:var(--main);border-radius:12px;padding:10px 14px;min-width:58px;text-align:center}
+.mirror span.q{background:transparent;color:var(--onmain);border:3px dashed var(--onmain)}
+main{padding:28px 0 60px}
+.step{display:none}.step.on{display:block}
+label.f{display:block;font-weight:700;margin:18px 0 6px}
+input[type=text],input[type=password],textarea,select{width:100%;font:16px "Noto Sans TC",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:80px}
+:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+button{font:700 16px "Noto Sans TC",sans-serif;min-height:44px;border-radius:999px;border:0;padding:10px 24px;cursor:pointer}
+.go{background:var(--ink);color:var(--bg)}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.note{color:var(--mute);font-size:14px}
+.prog{position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2;border-bottom:1px solid var(--line)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--main);transition:width .3s}
+.item{padding:22px 0;border-bottom:1px solid var(--line)}
+.item p{margin:0 0 14px;font-size:17px;font-weight:500}
+.scale{display:flex;align-items:center;gap:6px}
+.scale small{font-size:13px;color:var(--mute);width:4.2em;flex:none}
+.scale small:last-of-type{text-align:right}
+.dots{display:flex;flex:1;justify-content:space-between;align-items:center;gap:4px}
+.dot{padding:0;border-radius:50%;border:2px solid var(--sup);background:transparent;flex:none;min-height:0}
+.dot.n{border-color:var(--main)}
+.dot.mid{border-color:var(--mute)}
+.dot[aria-pressed=true]{background:var(--sup)}
+.dot.n[aria-pressed=true]{background:var(--main)}
+.dot.mid[aria-pressed=true]{background:var(--mute)}
+.skip{margin-top:10px;background:none;border:0;padding:4px 0;min-height:32px;color:var(--mute);font-size:14px;font-weight:500;text-decoration:underline}
+.skip[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:none}
+.skip[aria-pressed=true]::before{content:"✓ "}
+.item.missing p{color:var(--main)}
+.result{background:var(--card);border-radius:18px;padding:26px;margin-top:10px}
+.big{font-size:clamp(48px,12vw,88px);font-weight:800;letter-spacing:.02em}
+.dim{margin:18px 0}
+.dim .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.track{position:relative;height:14px;background:var(--line);border-radius:9px;margin:8px 0}
+.track .mk{position:absolute;top:-5px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:3px solid var(--bg)}
+.track .fr{background:var(--main)}.track .me{background:var(--sup)}
+.track .one{position:absolute;top:3px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--main);opacity:.45}
+.track .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--mute);opacity:.5}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.key b{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border-radius:14px;padding:16px}
+.card h3{font-size:28px}
+.gap{padding:12px 0;border-bottom:1px solid var(--line)}
+.gap .vs{font-size:14px;color:var(--mute)}
+section.blk{margin-top:40px}
+section.blk>h2{font-size:26px;margin-bottom:6px}
+.err{background:var(--acc);color:#1b1d22;border-radius:10px;padding:12px 14px;margin-top:16px}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="ttl">你眼中的我，是哪一型？</h1>
+  <p id="sub">我做過的性格測驗，好像比較像「我想成為的自己」。所以想請你用你平常看到的我來回答，大約 6 分鐘。</p>
+  <div class="mirror" aria-hidden="true"><span class="q">?</span><span class="q">?</span><span class="q">?</span><span class="q">?</span></div>
+</div></header>
+
+<main class="wrap">
+  <!-- 開始 -->
+  <div class="step on" id="s-intro">
+    <p>接下來有 40 句描述，句子裡的「我」都是指我。請依照<strong>你實際看到的我</strong>作答，不是你覺得我應該怎樣。拿不準的題目可以點「我不清楚」跳過，沒關係。</p>
+    <label class="f" for="nick">你的暱稱（我會看到）</label>
+    <input type="text" id="nick" maxlength="30" placeholder="可以留空，就會顯示匿名">
+    <label class="f" for="rel">我們的關係</label>
+    <select id="rel">
+      <option value="">選一個</option><option>家人</option><option>好朋友</option><option>同學</option><option>同事</option><option>伴侶</option><option>認識不久</option><option>其他</option>
+    </select>
+    <div id="selfKey" class="hide"><label class="f" for="skey">結果密碼（存自己的答案要用）</label><input type="password" id="skey"></div>
+    <div class="row"><button class="go" id="start">開始作答</button></div>
+  </div>
+
+  <!-- 題目 -->
+  <div class="step" id="s-q">
+    <div class="prog"><div class="note" id="ptxt"></div><div class="bar"><i id="pbar"></i></div></div>
+    <div id="qs"></div>
+    <div class="row"><button class="ghost" id="prev">上一頁</button><button class="go" id="next">下一頁</button></div>
+    <div id="qerr"></div>
+  </div>
+
+  <!-- 補充 -->
+  <div class="step" id="s-words">
+    <label class="f" for="words">用三個詞形容我（選填）</label>
+    <input type="text" id="words" maxlength="60" placeholder="例如：慢熱、很會照顧人、愛計畫">
+    <label class="f" for="msg">有什麼想跟我說的？（選填）</label>
+    <textarea id="msg" maxlength="500"></textarea>
+    <div class="row"><button class="ghost" id="back2">回上一頁</button><button class="go" id="send">送出</button></div>
+    <div id="serr"></div>
+  </div>
+
+  <!-- 完成 -->
+  <div class="step" id="s-done">
+    <div class="result">
+      <div class="note" id="doneLead">在你眼中，我是</div>
+      <div class="big" id="myType"></div>
+      <div id="myDims"></div>
+    </div>
+    <p id="doneMsg">謝謝你！答案已經送出了。</p>
+  </div>
+
+  <!-- 結果（自己看） -->
+  <div class="step" id="s-res">
+    <div id="lock">
+      <p>這頁是給我自己看的，請輸入結果密碼。</p>
+      <label class="f" for="key">結果密碼</label>
+      <input type="password" id="key" autocomplete="current-password">
+      <div class="row"><button class="go" id="unlock">查看結果</button><a href="#self">我自己也來填一次</a></div>
+      <div id="rerr"></div>
+    </div>
+    <div id="board" class="hide"></div>
+  </div>
+</main>
+
+<script>
+{
+// ====== 設定：部署前改這兩行 ======
+const SCRIPT_URL = "PASTE_APPS_SCRIPT_URL_HERE"; // Apps Script 網頁應用程式網址
+const NAME = "";                                  // 想顯示的名字，例如 "小安"；留空就顯示「我」
+// ==================================
+
+const DIMS=[
+ {id:"EI",a:"E",b:"I",an:"外向",bn:"內向"},
+ {id:"NS",a:"N",b:"S",an:"直覺",bn:"實感"},
+ {id:"TF",a:"T",b:"F",an:"思考",bn:"情感"},
+ {id:"JP",a:"J",b:"P",an:"判斷",bn:"感知"},
+ {id:"AT",a:"A",b:"T",an:"自信型",bn:"敏感型"}];
+// [維度, 是否偏向 a 極, 題目]
+const Q=[
+["EI",1,"在聚會上，我會主動找不認識的人聊天。"],
+["NS",1,"我常聊到天馬行空的想法，或「如果……會怎樣」。"],
+["TF",1,"朋友找我訴苦時，我會先幫忙分析問題怎麼解決。"],
+["JP",1,"出去玩之前，我會先把行程排好。"],
+["AT",1,"我對自己做的決定通常很有把握。"],
+["EI",0,"忙了一整週之後，我比較想一個人待著充電。"],
+["NS",0,"我講事情時會講很多具體細節。"],
+["TF",0,"我做決定時很在意別人的感受。"],
+["JP",0,"我常常拖到最後一刻才開始做事。"],
+["AT",0,"我很在意別人怎麼看我。"],
+["EI",1,"我想事情時習慣邊說邊想。"],
+["NS",0,"比起抽象理論，我更相信實際經驗。"],
+["TF",1,"我會直接指出別人的錯，就算對方可能不舒服。"],
+["JP",1,"我的房間或桌面通常整理得很整齊。"],
+["AT",1,"遇到挫折，我很快就能恢復。"],
+["EI",1,"群組裡，我常是那個先開話題的人。"],
+["NS",1,"我常注意到別人沒發現的關聯或言外之意。"],
+["TF",0,"我很容易被電影或別人的故事感動。"],
+["JP",0,"計畫臨時改變時，我能很自在地調整。"],
+["AT",0,"事情做完後，我常還在反覆想哪裡可以更好。"],
+["EI",0,"比起一大群人熱鬧，我更喜歡跟一兩個熟朋友深聊。"],
+["NS",0,"我做事喜歡照已經知道可行的方法來。"],
+["TF",1,"吵架時，我比較在意誰有道理，而不是氣氛。"],
+["JP",1,"我喜歡把事情做完、定案，不喜歡懸而未決。"],
+["AT",1,"壓力大的時候，我看起來還是很冷靜。"],
+["EI",0,"接電話或回訊息前，我常會先猶豫一下。"],
+["NS",1,"我對藝術、哲學或未來趨勢這類話題特別有興趣。"],
+["TF",0,"我很難拒絕別人的請求。"],
+["JP",0,"我常同時開很多頭，不一定每件都做完。"],
+["AT",0,"我容易因為小事焦慮或擔心。"],
+["EI",1,"到了新環境，我很快就能跟大家打成一片。"],
+["NS",0,"我很留意眼前實際的事，像是價錢、時間、地點。"],
+["TF",1,"我評價事情時，看重邏輯和效率多過人情。"],
+["JP",1,"我習慣用清單或行事曆管理事情。"],
+["AT",1,"我很少後悔已經做出的選擇。"],
+["EI",0,"太久沒有獨處的時間，我會明顯變累。"],
+["NS",1,"我常想得很遠，會想到好幾步之後。"],
+["TF",0,"我很會察覺別人的情緒變化。"],
+["JP",0,"比起照計畫走，我更喜歡隨興看情況。"],
+["AT",0,"被批評的時候，我會難過很久。"]];
+const PER=8, PAGES=Q.length/PER;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const who=NAME||"我";
+let mode="friend", page=0, ans=Array(Q.length).fill(undefined); // undefined=未答, null=不清楚, -3..3
+
+function show(id){document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)}
+
+function score(a){
+  const out={};
+  for(const d of DIMS){
+    let s=0,n=0;
+    Q.forEach((q,i)=>{const v=a[i];if(q[0]===d.id&&typeof v==="number"){s+=q[1]?v:-v;n++}});
+    out[d.id]=n?s/n/3:null; // -1..1，正=a 極
+  }
+  return out;
+}
+function typeOf(sc){
+  const L=DIMS.slice(0,4).map(d=>sc[d.id]==null?"x":sc[d.id]>=0?d.a:d.b).join("");
+  return L+(sc.AT==null?"":"-"+(sc.AT>=0?"A":"T"));
+}
+const pct=v=>Math.round((v+1)/2*100); // 0..100，100=a 極
+
+function dimRows(marks){ // marks: [{cls,v}] 及可選 dots
+  return DIMS.map(d=>{
+    const m=marks(d.id);
+    return `<div class="dim"><div class="lab"><span>${d.bn} ${d.b}</span><span>${d.an} ${d.a}</span></div>
+    <div class="track"><span class="mid"></span>${m}</div></div>`}).join("");
+}
+const mk=(cls,v,t)=>v==null?"":`<span class="${cls}" style="left:${pct(v)}%" title="${esc(t)}"></span>`;
+
+// ===== 題目頁 =====
+function renderPage(){
+  const from=page*PER;
+  $("qs").innerHTML=Q.slice(from,from+PER).map((q,k)=>{
+    const i=from+k,v=ans[i];
+    const dots=[-3,-2,-1,0,1,2,3].map(x=>{const sz=[38,32,27,22,27,32,38][x+3];
+      return `<button class="dot ${x<0?"n":x===0?"mid":""}" style="width:${sz}px;height:${sz}px" data-i="${i}" data-v="${x}" aria-pressed="${v===x}" aria-label="${["非常不同意","不同意","有點不同意","普通","有點同意","同意","非常同意"][x+3]}"></button>`}).join("");
+    return `<div class="item" id="it${i}"><p>${esc(q[2].replaceAll("我",who))}</p>
+      <div class="scale"><small>不同意</small><div class="dots">${dots}</div><small>同意</small></div>
+      <button class="skip" data-i="${i}" aria-pressed="${v===null}">我不清楚</button></div>`}).join("");
+  const done=ans.filter(v=>v!==undefined).length;
+  $("ptxt").textContent=`第 ${page+1} / ${PAGES} 頁 · 已答 ${done} / ${Q.length}`;
+  $("pbar").style.width=done/Q.length*100+"%";
+  $("prev").textContent=page?"上一頁":"回開頭";
+  $("next").textContent=page<PAGES-1?"下一頁":"最後一步";
+  $("qerr").innerHTML="";
+}
+$("qs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=+b.dataset.i;
+  ans[i]=b.classList.contains("skip")?(ans[i]===null?undefined:null):+b.dataset.v;
+  const it=$("it"+i);it.classList.remove("missing");
+  it.querySelectorAll(".dot").forEach(d=>d.setAttribute("aria-pressed",ans[i]===+d.dataset.v));
+  it.querySelector(".skip").setAttribute("aria-pressed",ans[i]===null);
+  const done=ans.filter(v=>v!==undefined).length;
+  $("ptxt").textContent=`第 ${page+1} / ${PAGES} 頁 · 已答 ${done} / ${Q.length}`;
+  $("pbar").style.width=done/Q.length*100+"%";
+  save();
+});
+$("prev").onclick=()=>{if(page){page--;renderPage();scrollTo(0,0)}else show("s-intro")};
+$("next").onclick=()=>{
+  const from=page*PER,miss=[];
+  for(let i=from;i<from+PER;i++)if(ans[i]===undefined)miss.push(i);
+  if(miss.length){miss.forEach(i=>$("it"+i).classList.add("missing"));
+    $("qerr").innerHTML=`<div class="err">還有 ${miss.length} 題沒選，拿不準可以按「我不清楚」。</div>`;
+    $("it"+miss[0]).scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(page<PAGES-1){page++;renderPage();scrollTo(0,0)}else show("s-words");
+};
+$("back2").onclick=()=>show("s-q");
+$("start").onclick=()=>{if(mode==="self"&&!getKey()){$("skey").focus();return}page=0;renderPage();show("s-q")};
+
+// 草稿存在瀏覽器，不小心關掉也不會全部重填
+const DK="mbtiFriendDraft-"+(location.hash==="#self"?"self":"friend");
+function save(){try{localStorage.setItem(DK,JSON.stringify({ans:ans.map(v=>v===undefined?"u":v),nick:$("nick").value,rel:$("rel").value,words:$("words").value,msg:$("msg").value}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(DK)||"null");if(!d)return;
+  if(Array.isArray(d.ans)&&d.ans.length===Q.length)ans=d.ans.map(v=>v==="u"?undefined:v);
+  ["nick","rel","words","msg"].forEach(k=>{if(d[k])$(k).value=d[k]})}catch(e){}}
+["nick","rel","words","msg"].forEach(k=>$(k).addEventListener("input",save));
+
+// ===== 送出 =====
+$("send").onclick=async()=>{
+  const btn=$("send");btn.disabled=true;btn.textContent="送出中…";$("serr").innerHTML="";
+  const body={role:mode,nick:$("nick").value.trim().slice(0,30),rel:$("rel").value,
+    words:$("words").value.trim().slice(0,60),msg:$("msg").value.trim().slice(0,500),
+    a:ans.map(v=>typeof v==="number"?v:null)};
+  if(mode==="self")body.key=getKey();
+  try{
+    const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||"送出失敗");
+    try{localStorage.removeItem(DK)}catch(e){}
+    const sc=score(ans);
+    $("myType").textContent=typeOf(sc);
+    $("myDims").innerHTML=`<div class="key"><span><b style="background:var(--main)"></b>${mode==="self"?"我自己":"你"}的答案</span></div>`+dimRows(id=>mk("mk fr",sc[id],""));
+    if(mode==="self"){$("doneLead").textContent="在我自己眼中，我是";$("doneMsg").innerHTML='已存好。<a href="#results">去看朋友的結果對照</a>'}
+    show("s-done");
+  }catch(e){
+    $("serr").innerHTML=`<div class="err">沒有送出成功（${esc(e.message)}）。答案還留在這頁，請稍後再按一次送出。</div>`;
+  }finally{btn.disabled=false;btn.textContent="送出"}
+};
+
+// ===== 結果頁 =====
+function getKey(){const v=$("skey").value.trim()||$("key").value.trim();if(v)return v;try{return sessionStorage.getItem("mbtiKey")||""}catch(e){return""}}
+$("unlock").onclick=loadResults;
+$("key").addEventListener("keydown",e=>{if(e.key==="Enter")loadResults()});
+async function loadResults(){
+  const k=$("key").value.trim();if(!k)return;
+  $("rerr").innerHTML="";$("unlock").disabled=true;$("unlock").textContent="讀取中…";
+  try{
+    const r=await fetch(SCRIPT_URL+"?key="+encodeURIComponent(k));
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||"讀取失敗");
+    try{sessionStorage.setItem("mbtiKey",k)}catch(e){}
+    renderBoard(j.rows);
+  }catch(e){$("rerr").innerHTML=`<div class="err">${esc(e.message)}</div>`}
+  finally{$("unlock").disabled=false;$("unlock").textContent="查看結果"}
+}
+function renderBoard(rows){
+  const friends=rows.filter(r=>r.role!=="self");
+  const selfRow=rows.filter(r=>r.role==="self").pop();
+  const fs=friends.map(r=>({...r,sc:score(r.a)}));
+  // 每題的朋友平均
+  const avgA=Q.map((_,i)=>{const v=friends.map(r=>r.a[i]).filter(x=>typeof x==="number");return v.length?v.reduce((s,x)=>s+x,0)/v.length:null});
+  const fsc=score(avgA), ssc=selfRow?score(selfRow.a):null;
+  // 每個維度朋友間的一致度
+  const agree=DIMS.map(d=>{const v=fs.map(f=>f.sc[d.id]).filter(x=>x!=null);
+    if(!v.length)return"";const a=v.filter(x=>x>=0).length;const m=Math.max(a,v.length-a);
+    return `${m}/${v.length} 位朋友看法一致`});
+  // 自評與朋友差最多的題目
+  const gaps=selfRow?Q.map((q,i)=>({q,i,s:selfRow.a[i],f:avgA[i]})).filter(g=>typeof g.s==="number"&&g.f!=null)
+    .map(g=>({...g,d:Math.abs(g.s-g.f)})).sort((x,y)=>y.d-x.d).slice(0,6):[];
+  const lv=v=>v>=2.5?"非常同意":v>=1.5?"同意":v>=0.5?"有點同意":v>-0.5?"普通":v>-1.5?"有點不同意":v>-2.5?"不同意":"非常不同意";
+  const typeCount={};fs.forEach(f=>{const t=typeOf(f.sc).slice(0,4);typeCount[t]=(typeCount[t]||0)+1});
+
+  $("lock").classList.add("hide");$("board").classList.remove("hide");
+  $("ttl").textContent="朋友眼中的我 vs 我眼中的我";
+  $("sub").textContent=`目前有 ${friends.length} 位朋友填答${selfRow?"，也有我自己的作答可以對照":"。我自己還沒填，填了才能對照落差"}。`;
+  const m=document.querySelector(".mirror");
+  m.innerHTML=friends.length?[...typeOf(fsc).slice(0,4)].map(c=>`<span>${esc(c)}</span>`).join(""):m.innerHTML;
+
+  $("board").innerHTML=!friends.length?`<p>還沒有朋友填答。把這個網頁的網址傳給朋友吧！</p>${selfRow?"":'<p><a href="#self">先自己填一次</a></p>'}`:`
+  <div class="result">
+    <div class="note">朋友們平均起來，我是</div><div class="big">${esc(typeOf(fsc))}</div>
+    ${ssc?`<div class="note" style="margin-top:6px">我自己填的是 <strong>${esc(typeOf(ssc))}</strong></div>`:'<div class="note" style="margin-top:6px"><a href="#self">我還沒自己填，去填一次來對照</a></div>'}
+    <div class="key" style="margin-top:18px"><span><b style="background:var(--main)"></b>朋友平均</span>${ssc?'<span><b style="background:var(--sup)"></b>我自己</span>':""}<span><b style="background:var(--main);opacity:.45;width:8px;height:8px"></b>每位朋友</span></div>
+    ${DIMS.map((d,k)=>`<div class="dim"><div class="lab"><span>${d.bn} ${d.b}</span><span>${d.an} ${d.a}</span></div>
+      <div class="track"><span class="mid"></span>${fs.map(f=>mk("one",f.sc[d.id],f.nick||"匿名")).join("")}${ssc?mk("mk me",ssc[d.id],"我自己"):""}${mk("mk fr",fsc[d.id],"朋友平均")}</div>
+      <div class="note">${agree[k]}${ssc&&fsc[d.id]!=null&&ssc[d.id]!=null&&(fsc[d.id]>=0)!==(ssc[d.id]>=0)?"，<strong>跟我自評不同邊</strong>":""}</div></div>`).join("")}
+  </div>
+  ${gaps.length?`<section class="blk"><h2>落差最大的地方</h2><p class="note">我自己的答案跟朋友平均差最多的題目。</p>
+    ${gaps.map(g=>`<div class="gap"><div>${esc(g.q[2])}</div><div class="vs">我自己：${lv(g.s)}　·　朋友平均：${lv(g.f)}</div></div>`).join("")}</section>`:""}
+  <section class="blk"><h2>大家各自看到的我</h2>
+    <p class="note">${Object.entries(typeCount).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${esc(t)} × ${n}`).join("　")}</p>
+    <div class="cards">${fs.slice().reverse().map(f=>`<div class="card"><div class="note">${esc(f.nick||"匿名")}${f.rel?" · "+esc(f.rel):""}</div>
+      <h3>${esc(typeOf(f.sc))}</h3>${f.words?`<p style="margin:8px 0 0">「${esc(f.words)}」</p>`:""}${f.msg?`<p class="note" style="margin:8px 0 0">${esc(f.msg)}</p>`:""}</div>`).join("")}</div>
+  </section>`;
+}
+
+// ===== 路由 =====
+function route(){
+  const h=location.hash;
+  if(h==="#results"){show("s-res");const k=getKey();if(k){$("key").value=k;loadResults()}return}
+  mode=h==="#self"?"self":"friend";
+  if(mode==="self"){$("ttl").textContent="我眼中的我";$("sub").textContent="自己也用同一份題目填一次，之後就能跟朋友的答案對照。";
+    $("nick").value="我自己";$("selfKey").classList.remove("hide");$("nick").closest("div").querySelectorAll("label.f,#nick,#rel").forEach(e=>e.classList.add("hide"))}
+  else if(NAME){$("ttl").textContent=`你眼中的${NAME}，是哪一型？`}
+  show("s-intro");
+}
+if(SCRIPT_URL.startsWith("PASTE"))document.querySelector("main").insertAdjacentHTML("afterbegin",'<div class="err">尚未設定 SCRIPT_URL，答案還送不出去。</div>');
+load();route();
+addEventListener("hashchange",()=>location.reload());
+}
+</script>
+</body>
+</html>
