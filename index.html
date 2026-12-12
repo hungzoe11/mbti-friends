@@ -20,7 +20,7 @@ header{background:var(--main);color:var(--onmain);padding:44px 0 38px;position:r
 header .wrap{position:relative;z-index:1}
 header h1{font-size:clamp(32px,6vw,50px);font-weight:800;animation:up .7s both}
 header p{margin:14px 0 0;max-width:60ch;font-size:17px;animation:up .7s .15s both}
-.mirror{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;perspective:400px}
+.mirror{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
 .mirror span{font:800 clamp(28px,6vw,44px)/1 Outfit;background:var(--onmain);color:var(--main);border-radius:12px;padding:10px 14px;min-width:58px;text-align:center;animation:up .6s both}
 .mirror span:nth-child(2){animation-delay:.08s}.mirror span:nth-child(3){animation-delay:.16s}.mirror span:nth-child(4){animation-delay:.24s}
 .mirror:has(.q){gap:clamp(18px,5vw,40px);padding:6px 0}
@@ -29,7 +29,7 @@ header p{margin:14px 0 0;max-width:60ch;font-size:17px;animation:up .7s .15s bot
 .float{position:absolute;inset:0;pointer-events:none}
 .float i{position:absolute;bottom:-80px;font:800 64px/1 Outfit;font-style:normal;color:#fff;opacity:0;animation:rise 14s linear infinite}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes sway{from{rotate:y -40deg}to{rotate:y 40deg}}
+@keyframes sway{from{transform:perspective(500px) rotateY(-40deg)}to{transform:perspective(500px) rotateY(40deg)}}
 @keyframes bob{from{translate:0 -6px}to{translate:0 8px}}
 @keyframes rise{0%{opacity:0;transform:translateY(0) rotate(-8deg)}15%{opacity:.13}85%{opacity:.13}100%{opacity:0;transform:translateY(-420px) rotate(10deg)}}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
