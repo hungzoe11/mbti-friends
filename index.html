@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>你眼中的我</title>
+<title>一起來測洪育琳的MBTI！</title>
 <meta name="description" content="朋友版性格測驗：由朋友依照對我的觀察作答，看看別人眼中的我是哪一型。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -11,17 +11,31 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d22,#eef0f3);--mute:light-dark(#5d6470,#a3aab5);
 --line:light-dark(#e3e6ea,#2a2f36);--card:light-dark(#f6f7f9,#1b1f24);
---main:#ff6b3d;--sup:light-dark(#0f6b6b,#3fb5b0);--acc:#ffd23f;--onmain:#1b1d22}
+--main:light-dark(#9d0b28,#c21f3e);--sup:light-dark(#0f6b6b,#3fb5b0);--acc:#ffd23f;--onmain:#fff6f6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:Outfit,"Noto Sans TC",sans-serif;line-height:1.1;margin:0}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
-header{background:var(--main);color:var(--onmain);padding:40px 0 34px}
-header h1{font-size:clamp(32px,6vw,50px);font-weight:800}
-header p{margin:12px 0 0;max-width:60ch;font-size:17px}
-.mirror{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.mirror span{font:800 clamp(28px,6vw,44px)/1 Outfit;background:var(--onmain);color:var(--main);border-radius:12px;padding:10px 14px;min-width:58px;text-align:center}
-.mirror span.q{background:transparent;color:var(--onmain);border:3px dashed var(--onmain)}
+header{background:var(--main);color:var(--onmain);padding:44px 0 38px;position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+header h1{font-size:clamp(32px,6vw,50px);font-weight:800;animation:up .7s both}
+header p{margin:14px 0 0;max-width:60ch;font-size:17px;animation:up .7s .15s both}
+.mirror{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;perspective:400px}
+.mirror span{font:800 clamp(28px,6vw,44px)/1 Outfit;background:var(--onmain);color:var(--main);border-radius:12px;padding:10px 14px;min-width:58px;text-align:center;animation:up .6s both}
+.mirror span:nth-child(2){animation-delay:.08s}.mirror span:nth-child(3){animation-delay:.16s}.mirror span:nth-child(4){animation-delay:.24s}
+.mirror span.q{background:rgba(255,255,255,.12);color:var(--onmain);border:3px dashed var(--onmain);animation:up .6s .3s both}
+.mirror span.flip{animation:flip .45s ease}
+.float{position:absolute;inset:0;pointer-events:none}
+.float i{position:absolute;bottom:-80px;font:800 64px/1 Outfit;font-style:normal;color:#fff;opacity:0;animation:rise 14s linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes rise{0%{opacity:0;transform:translateY(0) rotate(-8deg)}15%{opacity:.13}85%{opacity:.13}100%{opacity:0;transform:translateY(-420px) rotate(10deg)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+#s-intro>*{animation:up .6s both}#s-intro>*:nth-child(n+2){animation-delay:.1s}#s-intro>*:nth-child(n+4){animation-delay:.2s}#s-intro>*:nth-child(n+6){animation-delay:.3s}
+#start{animation:beat 2.2s 1s ease-in-out infinite}
+.item{animation:up .45s both}
+.dot[aria-pressed=true]{animation:pop .25s}
 main{padding:28px 0 60px}
 .step{display:none}.step.on{display:block}
 label.f{display:block;font-weight:700;margin:18px 0 6px}
@@ -72,13 +86,13 @@ section.blk{margin-top:40px}
 section.blk>h2{font-size:26px;margin-bottom:6px}
 .err{background:var(--acc);color:#1b1d22;border-radius:10px;padding:12px 14px;margin-top:16px}
 .hide{display:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.float{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1 id="ttl">你眼中的我，是哪一型？</h1>
-  <p id="sub">我做過的性格測驗，好像比較像「我想成為的自己」。所以想請你用你平常看到的我來回答，大約 6 分鐘。</p>
+<header><div class="float" id="float" aria-hidden="true"></div><div class="wrap">
+  <h1 id="ttl">一起來測洪育琳的MBTI！</h1>
+  <p id="sub">昨天(12/11)我做了一次MBTI測驗，不過我覺得這測出來的比較像是我眼中的自己、我想成為的自己，想請大家幫我填填看你們覺得我是怎麼樣的人！</p>
   <div class="mirror" aria-hidden="true"><span class="q">?</span><span class="q">?</span><span class="q">?</span><span class="q">?</span></div>
 </div></header>
 
@@ -90,7 +104,7 @@ section.blk>h2{font-size:26px;margin-bottom:6px}
     <input type="text" id="nick" maxlength="30" placeholder="可以留空，就會顯示匿名">
     <label class="f" for="rel">我們的關係</label>
     <select id="rel">
-      <option value="">選一個</option><option>大學同學</option><option>熱音</option><option>假服</option><option>高中同學</option><option>國中同學</option><option>師大影創</option><option>其他</option><option>麥麥</option>
+      <option value="">選一個</option><option>大學同學</option><option>熱音</option><option>假服</option><option>高中同學</option><option>國中同學</option><option>師大影創</option><option>家人</option><option>其他</option><option>麥麥 ♥</option>
     </select>
     <div id="selfKey" class="hide"><label class="f" for="skey">結果密碼（存自己的答案要用）</label><input type="password" id="skey"></div>
     <div class="row"><button class="go" id="start">開始作答</button></div>
@@ -362,6 +376,19 @@ function route(){
   show("s-intro");
 }
 if(SCRIPT_URL.startsWith("PASTE"))document.querySelector("main").insertAdjacentHTML("afterbegin",'<div class="err">尚未設定 SCRIPT_URL，答案還送不出去。</div>');
+// ===== 首頁動畫 =====
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!still){
+  const L="EINSTFJP";
+  $("float").innerHTML=Array.from({length:12},(_,k)=>`<i style="left:${(k*8.3+Math.random()*5).toFixed(1)}%;animation-delay:${(k*1.2+Math.random()).toFixed(1)}s;animation-duration:${(11+Math.random()*7).toFixed(1)}s;font-size:${40+Math.round(Math.random()*50)}px">${L[k%8]}</i>`).join("");
+  const pairs=["EI","NS","TF","JP"];let tick=0;
+  setInterval(()=>{
+    const ts=document.querySelectorAll(".mirror span.q");if(!ts.length)return;
+    const k=tick++%4,t=ts[k];if(!t)return;
+    t.classList.remove("flip");void t.offsetWidth;t.classList.add("flip");
+    setTimeout(()=>{t.textContent=Math.random()<.25?"?":pairs[k][Math.random()<.5?0:1]},220);
+  },650);
+}
 load();route();
 addEventListener("hashchange",()=>location.reload());
 }
