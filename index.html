@@ -23,12 +23,14 @@ header p{margin:14px 0 0;max-width:60ch;font-size:17px;animation:up .7s .15s bot
 .mirror{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;perspective:400px}
 .mirror span{font:800 clamp(28px,6vw,44px)/1 Outfit;background:var(--onmain);color:var(--main);border-radius:12px;padding:10px 14px;min-width:58px;text-align:center;animation:up .6s both}
 .mirror span:nth-child(2){animation-delay:.08s}.mirror span:nth-child(3){animation-delay:.16s}.mirror span:nth-child(4){animation-delay:.24s}
-.mirror span.q{background:rgba(255,255,255,.12);color:var(--onmain);border:3px dashed var(--onmain);animation:spin 2.4s ease-in-out infinite}
-.mirror span.q:nth-child(2){animation-delay:.3s}.mirror span.q:nth-child(3){animation-delay:.6s}.mirror span.q:nth-child(4){animation-delay:.9s}
+.mirror:has(.q){gap:clamp(18px,5vw,40px);padding:6px 0}
+.mirror span.q{background:none;padding:0;min-width:0;font-size:clamp(44px,9vw,68px);color:var(--onmain);text-shadow:0 6px 18px rgba(0,0,0,.25);animation:spin 12s linear infinite,bob 4s ease-in-out infinite alternate}
+.mirror span.q:nth-child(2){animation-duration:15s,4.6s;animation-direction:reverse,alternate;animation-delay:-3s,-1s}.mirror span.q:nth-child(3){animation-duration:11s,3.8s;animation-delay:-6s,-2s}.mirror span.q:nth-child(4){animation-duration:14s,5s;animation-direction:reverse,alternate;animation-delay:-2s,-3s}
 .float{position:absolute;inset:0;pointer-events:none}
 .float i{position:absolute;bottom:-80px;font:800 64px/1 Outfit;font-style:normal;color:#fff;opacity:0;animation:rise 14s linear infinite}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes spin{0%{transform:rotateY(0)}60%,100%{transform:rotateY(360deg)}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes bob{from{translate:0 -6px}to{translate:0 8px}}
 @keyframes rise{0%{opacity:0;transform:translateY(0) rotate(-8deg)}15%{opacity:.13}85%{opacity:.13}100%{opacity:0;transform:translateY(-420px) rotate(10deg)}}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
