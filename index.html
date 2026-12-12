@@ -47,6 +47,8 @@ textarea{min-height:80px}
 button{font:700 16px "Noto Sans TC",sans-serif;min-height:44px;border-radius:999px;border:0;padding:10px 24px;cursor:pointer}
 .go{background:var(--ink);color:var(--bg)}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+a.btn{display:inline-flex;align-items:center;font-weight:700;min-height:44px;border-radius:999px;padding:10px 24px;text-decoration:none}
+#share{background:var(--main);color:#fff}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
 .note{color:var(--mute);font-size:14px}
 .prog{position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2;border-bottom:1px solid var(--line)}
@@ -138,6 +140,11 @@ section.blk>h2{font-size:26px;margin-bottom:6px}
       <div id="myDims"></div>
     </div>
     <p id="doneMsg">謝謝你！答案已經送出了。</p>
+    <div class="row" id="doneBtns">
+      <button class="go" id="share">這根本不是洪育琳</button>
+      <a class="btn ghost" href="https://www.16personalities.com/tw/%E6%80%A7%E6%A0%BC%E6%B8%AC%E8%A9%A6" target="_blank" rel="noopener">測測自己是什麼MBTI</a>
+    </div>
+    <p class="note" id="shareTip">按上面的按鈕會複製這個網站的網址，可以傳給其他朋友一起來填。</p>
   </div>
 
   <!-- 結果（自己看） -->
@@ -303,13 +310,19 @@ $("send").onclick=async()=>{
     const sc=score(ans);
     $("myType").textContent=typeOf(sc);
     $("myDims").innerHTML=`<div class="key"><span><b style="background:var(--main)"></b>${mode==="self"?"我自己":"你"}的答案</span></div>`+dimRows(id=>mk("mk fr",sc[id],""));
-    if(mode==="self"){$("doneLead").textContent="在我自己眼中，我是";$("doneMsg").innerHTML='已存好。<a href="#results">去看朋友的結果對照</a>'}
+    if(mode==="self"){$("doneLead").textContent="在我自己眼中，我是";$("doneMsg").innerHTML='已存好。<a href="#results">去看朋友的結果對照</a>';$("doneBtns").classList.add("hide");$("shareTip").classList.add("hide")}
     show("s-done");
   }catch(e){
     $("serr").innerHTML=`<div class="err">沒有送出成功（${esc(e.message)}）。答案還留在這頁，請稍後再按一次送出。</div>`;
   }finally{btn.disabled=false;btn.textContent="送出"}
 };
 
+// ===== 分享 =====
+$("share").onclick=async()=>{
+  const url=location.origin+location.pathname;
+  try{await navigator.clipboard.writeText(url);$("share").textContent="已複製網址！快傳出去";$("shareTip").textContent="貼到 LINE 或 IG 給其他朋友吧。"}
+  catch(e){$("shareTip").textContent="沒辦法自動複製，請手動複製這個網址："+url}
+};
 // ===== 結果頁 =====
 function getKey(){const v=$("skey").value.trim()||$("key").value.trim();if(v)return v;try{return sessionStorage.getItem("mbtiKey")||""}catch(e){return""}}
 $("unlock").onclick=loadResults;
